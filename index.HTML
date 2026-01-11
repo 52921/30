@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bihar-Daroga-Master-200</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#ffffff;--accent:#1e3a8a;--good:#2ecc71;--bad:#e74c3c;--muted:#6b7280;}
+*{box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:#111}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:22px;color:var(--accent);font-weight:800}
+.header-right{font-size:13px;color:var(--muted)}
+.container{max-width:1100px;margin:22px auto;padding:0 16px 120px}
+.topcard{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(30,30,80,0.06);flex:1}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.tab{padding:8px 14px;border-radius:8px;background:#f0f4f8;border:1px solid #d1d5db;cursor:pointer;font-weight:600;font-size:13px;transition:0.2s}
+.tab:hover, .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.qcard{background:#fff;border-radius:12px;padding:18px;margin:12px 0;border:1px solid #e2e8f0}
+.qno{font-weight:800;color:var(--accent);font-size:1.1rem}
+.qsub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;background:#f0f4f8;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.qtext{margin:10px 0;font-size:17px;line-height:1.5;font-weight:500}
+label.opt{display:block;padding:12px;border-radius:10px;margin:8px 0;border:1px solid #edf2f7;cursor:pointer;background:#fdfdfd;transition:0.2s}
+label.opt:hover{background:#f7fafc;border-color:var(--accent)}
+label.opt.correct{background:linear-gradient(90deg,#e8fff2,#d4fbe6)!important;border-color:#2ecc71!important;font-weight:bold}
+label.opt.wrong{background:linear-gradient(90deg,#ffecec,#ffdede)!important;border-color:#e74c3c!important}
+.footer{position:fixed;bottom:0;width:100%;background:#fff;padding:15px;text-align:center;border-top:1px solid #eee;z-index:100}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>BIHAR DAROGA MASTER 2026</h1>
+    <div class="header-right">Designed for High-Merit Selection (200 MCQs)</div>
+  </div>
+  <div class="header-right">BY ADHYAN SARTHAK</div>
+</header>
+
+<div class="container">
+  <div class="topcard">
+    <div class="card">
+      <div style="font-weight:bold; color:var(--accent)">Filter by Subject:</div>
+      <div class="tabs" id="filterTabs">
+        <button class="tab active" onclick="filterBy('All', this)">All Questions</button>
+        <button class="tab" onclick="filterBy('History', this)">History</button>
+        <button class="tab" onclick="filterBy('Bihar Special', this)">Bihar Special</button>
+        <button class="tab" onclick="filterBy('Polity', this)">Polity</button>
+        <button class="tab" onclick="filterBy('Science', this)">Science</button>
+        <button class="tab" onclick="filterBy('Geography', this)">Geography</button>
+        <button class="tab" onclick="filterBy('Maths', this)">Maths</button>
+        <button class="tab" onclick="filterBy('Current', this)">Current Affairs</button>
+      </div>
+    </div>
+    <div class="card" style="max-width:300px; text-align:center">
+      <div id="scoreDisplay" style="font-size:22px; font-weight:800; color:var(--accent)">Score: --</div>
+      <button class="btn" id="submitBtn" style="margin-top:10px; width:100%">SUBMIT 200 TEST</button>
+      <button class="btn secondary" id="tryAgainBtn" style="display:none; margin-top:10px; width:100%">RETAKE TEST</button>
+    </div>
+  </div>
+  <div id="questionsArea"></div>
+</div>
+
+<footer class="footer">
+  <div>Target Daroga 2026 | Ultimate 200 Practice Set</div>
+</footer>
+
+<script>
+const questions = [
+  // 1-20 GS MIX
+  {"id":1,"subject":"History","text":"Kis Mughal shasak ne 'Vatan Jagir' ki avdharana shuru ki thi?","options":["Akbar","Aurangzeb","Shah Jahan","Humayun"],"answer":0},
+  {"id":2,"subject":"Polity","text":"'President Rule' ki nyayik samiksha (Judicial Review) kis case se shuru hui?","options":["S.R. Bommai Case","Kesavananda Case","Minerva Mills","Golaknath"],"answer":0},
+  {"id":3,"subject":"Bihar Special","text":"1937 ke chunav mein Bihar Congress ne kitni seatein jeeti?","options":["98","107","75","121"],"answer":1},
+  {"id":4,"subject":"Science","text":"Jab ship nadi se samundar mein jata hai, toh wo kiske karan upar uthta hai?","options":["High Density of Sea Water","Viscosity","Surface Tension","Gravity"],"answer":0},
+  {"id":5,"subject":"History","text":"'Faraizi Movement' kisne shuru kiya tha?","options":["Haji Shariatullah","Dudu Miyan","Titu Mir","Sayyid Ahmed"],"answer":0},
+  {"id":6,"subject":"Geography","text":"'Amarkantak' se nikalne wali North-flowing nadi kaunsi hai?","options":["Narmada","Tapi","Son","Mahanadi"],"answer":2},
+  {"id":7,"subject":"Science","text":"'Heavy Water' (D2O) ka mukhya prayog kahan hota hai?","options":["Fire extinguishers","Nuclear reactors","Fertilizers","Washing"],"answer":1},
+  {"id":8,"subject":"Polity","text":"Panchayat bhang hone par kitne samay mein chunav anivarya hai?","options":["1 Month","3 Months","6 Months","1 Year"],"answer":2},
+  {"id":9,"subject":"Bihar Special","text":"Naharon dwara sabse zyada sinchai Bihar ke kis zile mein hoti hai?","options":["Rohtas","Bhojpur","Aurangabad","West Champaran"],"answer":0},
+  {"id":10,"subject":"History","text":"'Fourth Buddhist Council' Kanishka ke waqt kahan hui thi?","options":["Rajgir","Vaishali","Pataliputra","Kundalvan"],"answer":3},
+  {"id":11,"subject":"Science","text":"Kaunsa vitamin 'Hormone' ki tarah bhi karya karta hai?","options":["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],"answer":3},
+  {"id":12,"subject":"Polity","text":"Kaunsa Adhikari sansad mein bol sakta hai par vote nahi de sakta?","options":["CJI","Solicitor General","Attorney General","Advocate General"],"answer":2},
+  {"id":13,"subject":"Bihar Special","text":"'Barahiya Tal' andolan ka netritva kisne kiya tha?","options":["Swami Sahajanand","Karyanand Sharma","Rahul Sankrityayan","Yadunandan"],"answer":1},
+  {"id":14,"subject":"Science","text":"Sound ki speed sabse zyada kisme hoti hai?","options":["Steel","Water","Air","Vacuum"],"answer":0},
+  {"id":15,"subject":"History","text":"'Deccan Riots' (1875) ka mukhya karan kya tha?","options":["High Interest rates","Land Revenue","Salt Tax","Religion"],"answer":0},
+  {"id":16,"subject":"Geography","text":"'Silent Valley' National Park kahan sthit hai?","options":["Karnataka","Kerala","Tamil Nadu","Uttarakhand"],"answer":1},
+  {"id":17,"subject":"Polity","text":"'Double Jeopardy' se kaunsa Article bachata hai?","options":["Article 20","Article 21","Article 22","Article 19"],"answer":0},
+  {"id":18,"subject":"Bihar Special","text":"Peat mitti Bihar ke kis zile mein payi jati hai?","options":["Purnia","Kishanganj","West Champaran","Bhagalpur"],"answer":2},
+  {"id":19,"subject":"History","text":"AITUC ke pehle Adhyaksh kaun the?","options":["Lala Lajpat Rai","N.M. Joshi","B.P. Wadia","J.L. Nehru"],"answer":0},
+  {"id":20,"subject":"Science","text":"Myopia ke liye kaunsa lens prayog hota hai?","options":["Convex","Concave","Bifocal","Cylindrical"],"answer":1},
+
+  // 21-45 MATHS (HARD)
+  {"id":21,"subject":"Maths","text":"200 aur 600 ke beech 4, 5 aur 6 se vibhajit hone wali sankhyayein?","options":["5","6","7","8"],"answer":1},
+  {"id":22,"subject":"Maths","text":"2^31 ko 5 se bhag dene par sheshphal (remainder) kya hoga?","options":["1","2","3","4"],"answer":2},
+  {"id":23,"subject":"Maths","text":"Ek ghadi 1 baje 1 baar, 2 baje 2 baar bajti hai. 24 ghante mein kul kitni baar bajegi?","options":["156","300","78","240"],"answer":0},
+  {"id":24,"subject":"Maths","text":"Yadi x + 1/x = 3 hai, toh x^4 + 1/x^4 ka maan?","options":["47","81","119","123"],"answer":0},
+  {"id":25,"subject":"Maths","text":"7 aur 8 baje ke beech kab dono suiyan ek saath hongi?","options":["35 min","38 2/11 min","40 min","42 3/11 min"],"answer":1},
+  {"id":26,"subject":"Maths","text":"Cube ki side 50% badhne par Surface Area kitna badhega?","options":["100%","125%","150%","75%"],"answer":1},
+  {"id":27,"subject":"Maths","text":"1 se 100 tak odd numbers ka average?","options":["49","50","50.5","51"],"answer":1},
+  {"id":28,"subject":"Maths","text":"Pipe A(12hr) B(15hr). 3hr baad A band, B kitna waqt lega?","options":["8 hr 15 min","7 hr 45 min","9 hr 15 min","8 hr"],"answer":0},
+  {"id":29,"subject":"Maths","text":"log 2 = 0.3010, toh log 5 kya hoga?","options":["0.6020","0.6990","0.5000","0.7010"],"answer":1},
+  {"id":30,"subject":"Maths","text":"Ek rashi 5 saal mein dugni hoti hai S.I. par. 8 guni kab hogi?","options":["20 years","35 years","40 years","15 years"],"answer":1},
+  {"id":31,"subject":"Maths","text":"(a^2/bc + b^2/ca + c^2/ab) jab a+b+c=0?","options":["0","1","2","3"],"answer":3},
+  {"id":32,"subject":"Maths","text":"Do sankhyayon ka HCF 11 aur LCM 7700 hai. Ek 275 hai toh dusri?","options":["308","318","280","320"],"answer":0},
+  {"id":33,"subject":"Maths","text":"10% C.I. par 12000 liye, har saal 4000 wapas kiye, 3rd year end balance?","options":["5240","5512","5652","5800"],"answer":2},
+  {"id":34,"subject":"Maths","text":"Ek circle ka radius 1% badha diya jaye, area kitna badhega?","options":["1%","2%","2.01%","1.01%"],"answer":2},
+  {"id":35,"subject":"Maths","text":"0.333... + 0.444... ka maan kya hoga?","options":["7/9","7/10","7/11","0.7"],"answer":0},
+  {"id":36,"subject":"Maths","text":"Do train 132m aur 108m lambi 32km/h aur 40km/h se opposite chal rahi hain, cross timing?","options":["10s","12s","15s","20s"],"answer":1},
+  {"id":37,"subject":"Maths","text":"Average of first 50 natural numbers?","options":["25","25.5","26","24.5"],"answer":1},
+  {"id":38,"subject":"Maths","text":"Tan 45 + Cot 45 ka maan?","options":["1","0","2","Infinity"],"answer":2},
+  {"id":39,"subject":"Maths","text":"Ek pariksha mein 35% Hindi fail, 45% Eng fail, 20% both fail. Pass %?","options":["40%","45%","50%","30%"],"answer":0},
+  {"id":40,"subject":"Maths","text":"Root(20 + Root(20 + ...)) infinity tak?","options":["4","5","20","10"],"answer":1},
+
+  // 41-100 GS HARD
+  {"id":41,"subject":"History","text":"'Philosophy of the Bomb' kisne likha?","options":["Bhagat Singh","Yashpal","B.C. Vohra","Surya Sen"],"answer":2},
+  {"id":42,"subject":"Polity","text":"Vidan Sabha sadasya kiske chunav mein vote dete hain?","options":["Pres, RS, MLC","Pres, VP","RS only","Sabhi"],"answer":0},
+  {"id":43,"subject":"Science","text":"Zeolite ka use?","options":["Softening water","Fertilizer","Explosive","Glass"],"answer":0},
+  {"id":44,"subject":"Bihar Special","text":"Simon Commission Patna 1928 meeting head?","options":["Ali Imam","SK Singh","Mazharul Haque","Anugrah Narayan"],"answer":0},
+  {"id":45,"subject":"Geography","text":"Koppen: North Bihar?","options":["Aw","Cwg","As","Bshw"],"answer":1},
+  {"id":46,"subject":"History","text":"1946 RIN Revolt mediator?","options":["Patel & Jinnah","Nehru","Gandhi","Azad"],"answer":0},
+  {"id":47,"subject":"Science","text":"Optical Isomerism?","options":["Lactic Acid","Acetic","Oxalic","Formic"],"answer":0},
+  {"id":48,"subject":"Polity","text":"Suspensive Veto meaning?","options":["Reject","Reconsideration","No action","Pass"],"answer":1},
+  {"id":49,"subject":"Bihar Special","text":"'Hunkar' patrika editor?","options":["Sahajanand","Sankrityayan","SK Singh","Malviya"],"answer":1},
+  {"id":50,"subject":"Geography","text":"Amphibolite rock type?","options":["Igneous","Sedimentary","Metamorphic","Volcanic"],"answer":2},
+  {"id":51,"subject":"History","text":"Communist International 1st Indian member?","options":["MN Roy","Dange","Joshi","Muzaffar"],"answer":0},
+  {"id":52,"subject":"Science","text":"DNA replication phase?","options":["G1","S","G2","M"],"answer":1},
+  {"id":53,"subject":"Polity","text":"Ninth Schedule Amendment?","options":["1st","42nd","44th","24th"],"answer":0},
+  {"id":54,"subject":"Bihar Special","text":"Nagi-Nakti Sanctuary?","options":["Jamui","Munger","Banka","Purnia"],"answer":0},
+  {"id":55,"subject":"History","text":"Ilbert Bill controversy Viceroy?","options":["Ripon","Lytton","Curzon","Dufferin"],"answer":0},
+  {"id":56,"subject":"Science","text":"Radiative Forcing maximum gas?","options":["CO2","Methane","CFC","NO2"],"answer":0},
+  {"id":57,"subject":"Polity","text":"LOP status seat requirement?","options":["1/10","1/5","1/15","1/8"],"answer":0},
+  {"id":58,"subject":"Geography","text":"Roaring Forties?","options":["Westerlies S.H.","Cyclone","Tides","Currents"],"answer":0},
+  {"id":59,"subject":"History","text":"Anushilan Samiti Patna 1913?","options":["SN Sanyal","B. Pal","P. Mitra","B. Ghosh"],"answer":0},
+  {"id":60,"subject":"Science","text":"Color blindness cell?","options":["Cone","Rod","Optic","Retina"],"answer":0},
+  {"id":61,"subject":"Bihar Special","text":"Karamchat Dam river?","options":["Durgawati","Son","Punpun","Karmanasa"],"answer":0},
+  {"id":62,"subject":"Polity","text":"Public Undertakings RS members?","options":["7","10","15","22"],"answer":0},
+  {"id":63,"subject":"History","text":"Deoband Movement start year?","options":["1866","1885","1906","1857"],"answer":0},
+  {"id":64,"subject":"History","text":"Battle of Wandiwash?","options":["French","Dutch","Portuguese","Danes"],"answer":0},
+  {"id":65,"subject":"Science","text":"Einstein Nobel year?","options":["1921","1905","1915","1925"],"answer":0},
+  {"id":66,"subject":"Bihar Special","text":"Ganga length in Bihar?","options":["445 km","425 km","550 km","600 km"],"answer":0},
+  {"id":67,"subject":"Polity","text":"Estimate Committee members?","options":["30 (LS)","22","15","30 (LS+RS)"],"answer":0},
+  {"id":68,"subject":"Geography","text":"Great Barrier Reef location?","options":["Australia","NZ","USA","India"],"answer":0},
+  {"id":69,"subject":"Science","text":"Hardest metal?","options":["Tungsten","Iron","Gold","Platinum"],"answer":0},
+  {"id":70,"subject":"History","text":"Nehru Report opposition?","options":["Jinnah","Bose","Patel","Gandhi"],"answer":0},
+  {"id":71,"subject":"Polity","text":"Art 352 non-suspendable rights?","options":["20 & 21","19","14","32"],"answer":0},
+  {"id":72,"subject":"Bihar Special","text":"Highest Jute producer Bihar?","options":["Purnia","Katihar","Araria","Kishanganj"],"answer":0},
+  {"id":73,"subject":"Science","text":"Cryogenic fuel?","options":["Liq O2 & H2","Nitrogen","Helium","Petrol"],"answer":0},
+  {"id":74,"subject":"History","text":"Ashtapradhan council?","options":["Shivaji","Akbar","K. Raya","Chandragupta"],"answer":0},
+  {"id":75,"subject":"Geography","text":"Donbas region famous for?","options":["Coal","Gold","Oil","Copper"],"answer":0},
+  {"id":76,"subject":"Polity","text":"Sixth Schedule states?","options":["AMTM","Bihar","UP","Nagaland"],"answer":0},
+  {"id":77,"subject":"Science","text":"Molecular Scissor?","options":["Restriction Enzyme","Ligase","Polymerase","None"],"answer":0},
+  {"id":78,"subject":"Bihar Special","text":"Someshwar Fort height?","options":["874 m","880 m","950 m","750 m"],"answer":0},
+  {"id":79,"subject":"History","text":"Satyashodhak Samaj?","options":["Jyotiba Phule","Ambedkar","Periyar","Gandhi"],"answer":0},
+  {"id":80,"subject":"Polity","text":"CAG tenure?","options":["6yr/65age","5yr","Till Pres","4yr"],"answer":0},
+  {"id":81,"subject":"Science","text":"LPG smell agent?","options":["Ethyl Mercaptan","Methane","Propane","Butane"],"answer":0},
+  {"id":82,"subject":"Geography","text":"Doldrums location?","options":["Equator","Poles","Cancer","Capricorn"],"answer":0},
+  {"id":83,"subject":"Bihar Special","text":"Kakolat Waterfall?","options":["Nawada","Gaya","Rohtas","Munger"],"answer":0},
+  {"id":84,"subject":"History","text":"Devanampiya?","options":["Ashoka","Dasharatha","Bimbisara","None"],"answer":0},
+  {"id":85,"subject":"Science","text":"Gram Panchayat Article?","options":["40","44","50","51"],"answer":0},
+  {"id":86,"subject":"History","text":"Permanent Settlement?","options":["Cornwallis","Hastings","Dalhousie","Wellesley"],"answer":0},
+  {"id":87,"subject":"Geography","text":"Suez Canal connects?","options":["Red & Med Sea","Med & Black","Arabian & Red","None"],"answer":0},
+  {"id":88,"subject":"Polity","text":"Fundamental Duties added by?","options":["42nd","44th","86th","24th"],"answer":0},
+  {"id":89,"subject":"Science","text":"Kaunsa blood group 'Universal Donor' hai?","options":["A+","B+","AB+","O-"],"answer":3},
+  {"id":90,"subject":"Bihar Special","text":"Bihar mein 'Tiger Reserve' kahan hai?","options":["West Champaran","Gaya","Kaimur","Rohtas"],"answer":0},
+  {"id":91,"subject":"History","text":"'Ryotwari System' kisne shuru kiya tha?","options":["Thomas Munro","Reed","Both","Cornwallis"],"answer":2},
+  {"id":92,"subject":"Science","text":"'Prakash Varsh' (Light Year) kiska matrak hai?","options":["Samay","Doori","Jyoti","Veg"],"answer":1},
+  {"id":93,"subject":"Polity","text":"'Right to Property' ab kaisa adhikar hai?","options":["Fundamental","Legal","Moral","None"],"answer":1},
+  {"id":94,"subject":"Geography","text":"Bharat ki sabse badi meethe pani ki jheel (Freshwater lake)?","options":["Wular","Chilka","Dal","Sambhar"],"answer":0},
+  {"id":95,"subject":"History","text":"'Quit India Movement' kab shuru hua?","options":["1942","1940","1945","1939"],"answer":0},
+  {"id":96,"subject":"Science","text":"Neutrino ki khoj kisne ki?","options":["Pauli","Anderson","Fermi","Chadwick"],"answer":0},
+  {"id":97,"subject":"History","text":"Alai Darwaza kisne banwaya?","options":["Alauddin Khilji","Iltutmish","Balban","Firoz Tughlaq"],"answer":0},
+  {"id":98,"subject":"Polity","text":"Anti-Defection Law schedule?","options":["10th","9th","11th","12th"],"answer":0},
+  {"id":99,"subject":"Geography","text":"Malacca Strait connects?","options":["Andaman & S. China Sea","Red & Med","Java & Celebes","None"],"answer":0},
+  {"id":100,"subject":"Science","text":"Optic Fibre principle?","options":["Total Internal Reflection","Refraction","Scattering","Interference"],"answer":0},
+
+  // 101-150 (ULTIMATE CURRENT & GS)
+  {"id":101,"subject":"Current","text":"Bihar ke kis zile mein desh ka pehla 'Rhino Conservation' centre hai?","options":["Patna","West Champaran","Araria","Begusarai"],"answer":0},
+  {"id":102,"subject":"Current","text":"'UNESCO World Press Freedom Prize 2024' kise mila?","options":["Palestinian Journalists","Maria Ressa","Rana Ayyub","Narges Mohammadi"],"answer":0},
+  {"id":103,"subject":"Bihar Special","text":"Bihar 'Swaraj Dal' (1923) 1st President?","options":["Narayan Prasad","SK Singh","Mazharul Haque","Abdul Bari"],"answer":0},
+  {"id":104,"subject":"Science","text":"'Fast Breeder Reactor' coolant?","options":["Liquid Sodium","Heavy Water","Graphite","Helium"],"answer":0},
+  {"id":105,"subject":"Polity","text":"'Doctrine of Pleasure' Article?","options":["Art 310","Art 311","Art 312","Art 315"],"answer":0},
+  {"id":106,"subject":"History","text":"Ghadar Party San Francisco year?","options":["1913","1911","1915","1917"],"answer":0},
+  {"id":107,"subject":"Geography","text":"Kuroshio Current type?","options":["Warm","Cold","Neutral","Seasonal"],"answer":0},
+  {"id":108,"subject":"Current","text":"ISFR 2023: Bihar forest cover %?","options":["7.84%","9.21%","10.3%","6.5%"],"answer":0},
+  {"id":109,"subject":"Science","text":"Fullerene (C60) atom shapes?","options":["Pentagon & Hexagon","Sirf Hexagon","Square","Cube"],"answer":0},
+  {"id":110,"subject":"Bihar Special","text":"Makhana production Bihar rank?","options":["1st","2nd","3rd","4th"],"answer":0},
+  {"id":111,"subject":"Polity","text":"President Electoral College - who is excluded?","options":["Nominated members of LS/RS","Elected MLA","Elected MP","None"],"answer":0},
+  {"id":112,"subject":"History","text":"HSRA establishment place?","options":["Delhi (Feroz Shah Kotla)","Kanpur","Lahore","Patna"],"answer":0},
+  {"id":113,"subject":"Maths","text":"Beimaan dukan-daar 1kg ke badle 900gm tolta hai. Profit %?","options":["11.11%","10%","9.09%","12.5%"],"answer":0},
+  {"id":114,"subject":"Maths","text":"Do dice fenkne par sum '9' aane ki probability?","options":["1/9","1/6","1/12","1/4"],"answer":0},
+  {"id":115,"subject":"Maths","text":"Yadi 5^a = 3125, toh 5^(a-3)?","options":["25","125","625","5"],"answer":0},
+  {"id":116,"subject":"Maths","text":"10 saal pehle pita bete se 3 guna bada tha, 10 saal baad 2 guna. Pita ki age?","options":["70","50","60","80"],"answer":0},
+  {"id":117,"subject":"Science","text":"Inme se kaunsa 'Inert Gas' nahi hai?","options":["Nitrogen","Argon","Neon","Helium"],"answer":0},
+  {"id":118,"subject":"Current","text":"G20 2024 host?","options":["Brazil","India","South Africa","USA"],"answer":0},
+  {"id":119,"subject":"Bihar Special","text":"Telhar Kund waterfall district?","options":["Kaimur","Nawada","Rohtas","Sasaram"],"answer":0},
+  {"id":120,"subject":"Polity","text":"Supreme Court judge retirement age?","options":["65","62","70","No limit"],"answer":0},
+
+  // 121-200 (MIXED RAPID FIRE)
+  {"id":121,"subject":"History","text":"Satyarth Prakash author?","options":["Dayanand Saraswati","Vivekanand","Raja Ram Mohan","Annie Besant"],"answer":0},
+  {"id":122,"subject":"Geography","text":"Mount Etna volcano country?","options":["Italy","Japan","Indonesia","Iceland"],"answer":0},
+  {"id":123,"subject":"Polity","text":"Article 76?","options":["Attorney General","CAG","Election Comm","UPSC"],"answer":0},
+  {"id":124,"subject":"Current","text":"69th National Film Awards Best Actor?","options":["Allu Arjun","Ranbir Kapoor","Vicky Kaushal","Pankaj Tripathi"],"answer":0},
+  {"id":125,"subject":"Science","text":"Plaster of Paris formula?","options":["CaSO4.1/2H2O","CaSO4.2H2O","CaCl2","CaCO3"],"answer":0},
+  {"id":126,"subject":"Bihar Special","text":"Bihar first 'Oxygen Park'?","options":["Gopalganj","Patna","Muzaffarpur","Bhagalpur"],"answer":0},
+  {"id":127,"subject":"History","text":"Third Battle of Panipat 1761 winner?","options":["Ahmad Shah Abdali","Nadir Shah","Mughals","British"],"answer":0},
+  {"id":128,"subject":"Geography","text":"Blue Mountain (Phawngpui) state?","options":["Mizoram","Meghalaya","Nagaland","Sikkim"],"answer":0},
+  {"id":129,"subject":"Polity","text":"Gram Nyayalaya Act year?","options":["2008","2005","2010","2014"],"answer":0},
+  {"id":130,"subject":"Current","text":"Bihar new Chief Secretary (2024)?","options":["Amrit Lal Meena","Amir Subhani","Brajesh Mehrotra","None"],"answer":0},
+  {"id":131,"subject":"Science","text":"X-Ray discovery?","options":["Roentgen","Becquerel","Curie","Newton"],"answer":0},
+  {"id":132,"subject":"Bihar Special","text":"Bihar 'Gold' reserves district?","options":["Jamui","Munger","Banka","Gaya"],"answer":0},
+  {"id":133,"subject":"Current","text":"Global Innovation Index 2024 India rank?","options":["39th","40th","42nd","45th"],"answer":0},
+  {"id":134,"subject":"Maths","text":"Pass marks 36%. Student got 190 and failed by 35. Total?","options":["625","600","550","500"],"answer":0},
+  {"id":135,"subject":"History","text":"'Quit India' slogan written by?","options":["Yusuf Meherally","Gandhi","Nehru","Patel"],"answer":0},
+  {"id":136,"subject":"Geography","text":"Kyoto Protocol related to?","options":["Climate Change","Ozone","Wetlands","Biodiversity"],"answer":0},
+  {"id":137,"subject":"Polity","text":"Panchayati Raj 1st started?","options":["Nagaur","Ballia","Patna","Karnal"],"answer":0},
+  {"id":138,"subject":"Current","text":"Miss Universe 2024?","options":["Victoria Kjær Theilvig","Sheynnis Palacios","R'Bonney Gabriel","Harnaaz Sandhu"],"answer":0},
+  {"id":139,"subject":"Bihar Special","text":"Litchi highest producer?","options":["Muzaffarpur","Vaishali","Champaran","Saran"],"answer":0},
+  {"id":140,"subject":"Science","text":"Heaviest Metal?","options":["Osmium","Lithium","Sodium","Iron"],"answer":0},
+  {"id":141,"subject":"History","text":"Civil Disobedience year?","options":["1930","1920","1942","1917"],"answer":0},
+  {"id":142,"subject":"Geography","text":"Yellow River?","options":["Hwang-Ho","Yangtze","Mekong","Amur"],"answer":0},
+  {"id":143,"subject":"Polity","text":"Finance Commission (Art 280) creator?","options":["President","PM","Parliament","FM"],"answer":0},
+  {"id":144,"subject":"Current","text":"Dada Saheb Phalke 2024 winner?","options":["Mithun Chakraborty","Waheeda Rehman","Asha Parekh","Rekha"],"answer":0},
+  {"id":145,"subject":"Science","text":"Ecology term by?","options":["Ernst Haeckel","Tansley","Odum","Darwin"],"answer":0},
+  {"id":146,"subject":"Bihar Special","text":"Barauni refinery country help?","options":["USSR","USA","Germany","UK"],"answer":0},
+  {"id":147,"subject":"History","text":"Din-e-Illahi year?","options":["1582","1575","1556","1600"],"answer":0},
+  {"id":148,"subject":"Geography","text":"Sahyadri another name?","options":["Western Ghats","Eastern Ghats","Himalayas","Aravali"],"answer":0},
+  {"id":149,"subject":"Polity","text":"Joint Sitting (Art 108) chairman?","options":["LS Speaker","President","VP","PM"],"answer":0},
+  {"id":150,"subject":"Current","text":"Lata Mangeshkar Award 2024?","options":["Suresh Wadkar","Udit Narayan","Kumar Sanu","Rahman"],"answer":0},
+  {"id":151,"subject":"Science","text":"Power unit?","options":["Watt","Joule","Newton","Pascal"],"answer":0},
+  {"id":152,"subject":"Bihar Special","text":"Udaypur Wildlife Sanctuary?","options":["West Champaran","East Champaran","Munger","Gaya"],"answer":0},
+  {"id":153,"subject":"History","text":"Vernacular Press Act remover?","options":["Ripon","Lytton","Curzon","Dalhousie"],"answer":0},
+  {"id":154,"subject":"Geography","text":"Cotton soil?","options":["Black Soil","Red Soil","Alluvial","Laterite"],"answer":0},
+  {"id":155,"subject":"Polity","text":"Pocket Veto user?","options":["Giani Zail Singh","Kalam","Rajendra Prasad","Pranab"],"answer":0},
+  {"id":156,"subject":"Current","text":"Copa America 2024 winner?","options":["Argentina","Colombia","Brazil","Uruguay"],"answer":0},
+  {"id":157,"subject":"Science","text":"pH scale?","options":["Sorensen","Lavoisier","Dalton","Mendeleev"],"answer":0},
+  {"id":158,"subject":"Bihar Special","text":"Ganga entry in Bihar?","options":["Buxar","Bhojpur","Saran","Patna"],"answer":0},
+  {"id":159,"subject":"History","text":"Swaraj janamshiddh adhikar?","options":["Tilak","Lajpat Rai","Bose","Gandhi"],"answer":0},
+  {"id":160,"subject":"Geography","text":"Trombay oil refinery?","options":["Maharashtra","Gujarat","Kerala","Assam"],"answer":0},
+  {"id":161,"subject":"Science","text":"Isotope mein kya saman hota hai?","options":["Atomic Number","Mass Number","Neutrons","None"],"answer":0},
+  {"id":162,"subject":"History","text":"Ryotwari intro year?","options":["1820","1793","1850","1880"],"answer":0},
+  {"id":163,"subject":"Polity","text":"Art 17?","options":["Untouchability","Equality","Title","Speech"],"answer":0},
+  {"id":164,"subject":"Current","text":"Bihar 1st Tiger Reserve?","options":["Valmiki","Kaimur","Gaya","Munger"],"answer":0},
+  {"id":165,"subject":"Bihar Special","text":"Vikramshila University builder?","options":["Dharmapala","Devpala","Gopala","None"],"answer":0},
+  {"id":166,"subject":"Science","text":"Vitamin C chemical name?","options":["Ascorbic Acid","Retinol","Thiamine","Calciferol"],"answer":0},
+  {"id":167,"subject":"History","text":"Gandhara School of Art time?","options":["Kushanas","Mauryas","Guptas","Mughals"],"answer":0},
+  {"id":168,"subject":"Geography","text":"Mount Everest in Nepal?","options":["Sagarmatha","Chomolungma","K2","Lhotse"],"answer":0},
+  {"id":169,"subject":"Polity","text":"CAG appointment?","options":["President","PM","CJI","Speaker"],"answer":0},
+  {"id":170,"subject":"Current","text":"2024 Olympics host?","options":["Paris","Tokyo","Los Angeles","Brisbane"],"answer":0},
+  {"id":171,"subject":"Maths","text":"Cylinder Volume (r=7, h=10)?","options":["1540","770","1100","1450"],"answer":0},
+  {"id":172,"subject":"History","text":"1857 Revolt start place?","options":["Meerut","Delhi","Lucknow","Barrackpore"],"answer":0},
+  {"id":173,"subject":"Geography","text":"Longest river in World?","options":["Nile","Amazon","Ganga","Yangtze"],"answer":0},
+  {"id":174,"subject":"Science","text":"Light speed in Vacuum?","options":["3x10^8 m/s","2x10^8 m/s","3x10^6 m/s","None"],"answer":0},
+  {"id":175,"subject":"Bihar Special","text":"Golghar Patna year?","options":["1786","1750","1800","1850"],"answer":0},
+  {"id":176,"subject":"Polity","text":"Election Commission Article?","options":["324","280","315","110"],"answer":0},
+  {"id":177,"subject":"History","text":"First Battle of Tarain year?","options":["1191","1192","1526","1556"],"answer":0},
+  {"id":178,"subject":"Geography","text":"Sun city?","options":["Jodhpur","Jaipur","Udaipur","Bikaner"],"answer":0},
+  {"id":179,"subject":"Science","text":"Human body normal temp?","options":["37 C","98.6 F","Both","None"],"answer":2},
+  {"id":180,"subject":"History","text":"Panchatantra writer?","options":["Vishnu Sharma","Kalidasa","Tulsidas","Vyas"],"answer":0},
+  {"id":181,"subject":"Polity","text":"First VP of India?","options":["S. Radhakrishnan","Zakir Hussain","V.V. Giri","None"],"answer":0},
+  {"id":182,"subject":"Current","text":"Saraswati Samman 2024?","options":["Prabha Varma","Sivasankari","Ramdarash Mishra","None"],"answer":0},
+  {"id":183,"subject":"Science","text":"Sound can't travel through?","options":["Vacuum","Water","Air","Steel"],"answer":0},
+  {"id":184,"subject":"Bihar Special","text":"Sonepur Mela start month?","options":["Kartik Purnima","Magh","Chaitra","Ashwin"],"answer":0},
+  {"id":185,"subject":"History","text":"Buland Darwaza?","options":["Akbar","Shah Jahan","Aurangzeb","Humayun"],"answer":0},
+  {"id":186,"subject":"Geography","text":"Sugar Bowl of India?","options":["UP","Bihar","Punjab","Haryana"],"answer":0},
+  {"id":187,"subject":"Polity","text":"Zero Hour time?","options":["12:00 PM","11:00 AM","1:00 PM","None"],"answer":0},
+  {"id":188,"subject":"Science","text":"Night Blindness?","options":["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],"answer":0},
+  {"id":189,"subject":"History","text":"Iron Man of India?","options":["Sardar Patel","Nehru","Gandhi","Bose"],"answer":0},
+  {"id":190,"subject":"Current","text":"New Parliament architect?","options":["Bimal Patel","Lutyens","Baker","None"],"answer":0},
+  {"id":191,"subject":"Bihar Special","text":"Bihar Day?","options":["22nd March","1st April","15th August","26th January"],"answer":0},
+  {"id":192,"subject":"Science","text":"Electric Current unit?","options":["Ampere","Volt","Ohm","Watt"],"answer":0},
+  {"id":193,"subject":"History","text":"Shanti Niketan founder?","options":["Tagore","Gandhi","Vivekanand","None"],"answer":0},
+  {"id":194,"subject":"Geography","text":"Smallest State?","options":["Goa","Sikkim","Tripura","Manipur"],"answer":0},
+  {"id":195,"subject":"Polity","text":"Speaker of LS election?","options":["LS members","President","PM","None"],"answer":0},
+  {"id":196,"subject":"Current","text":"Ayodhya Temple style?","options":["Nagara","Dravidian","Vesara","None"],"answer":0},
+  {"id":197,"subject":"Science","text":"Dry Ice?","options":["Solid CO2","Ice","Liquid Nitrogen","None"],"answer":0},
+  {"id":198,"subject":"History","text":"Lothal location?","options":["Gujarat","Rajasthan","Punjab","Haryana"],"answer":0},
+  {"id":199,"subject":"Bihar Special","text":"Bihar highest literacy?","options":["Rohtas","Patna","Munger","Gaya"],"answer":0},
+  {"id":200,"subject":"History","text":"Vasco da Gama 1498 place?","options":["Calicut","Goa","Surat","Cochin"],"answer":0}
+];
+
+function render(filter = 'All') {
+  const qArea = document.getElementById('questionsArea');
+  qArea.innerHTML = '';
+  let count = 1;
+  questions.forEach((q) => {
+    if (filter !== 'All' && q.subject !== filter) return;
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.innerHTML = `
+      <div class="qsub">${q.subject}</div>
+      <div class="qtext"><span class="qno">Q${count++}.</span> ${q.text}</div>
+      <div class="opts">
+        ${q.options.map((opt, i) => `
+          <label class="opt" data-q="${q.id}" data-oi="${i}">
+            <input type="radio" name="q_${q.id}" value="${i}"> ${opt}
+          </label>
+        `).join('')}
+      </div>
+    `;
+    qArea.appendChild(card);
+  });
+}
+
+window.filterBy = function(sub, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  render(sub);
+}
+
+document.getElementById('submitBtn').addEventListener('click', function() {
+  let score = 0;
+  questions.forEach(q => {
+    const sel = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    const correctLabel = document.querySelector(`label[data-q="${q.id}"][data-oi="${q.answer}"]`);
+    if(correctLabel) correctLabel.classList.add('correct');
+    if(sel) {
+      if(parseInt(sel.value) === q.answer) score++;
+      else {
+        const wrongLabel = document.querySelector(`label[data-q="${q.id}"][data-oi="${sel.value}"]`);
+        if(wrongLabel) wrongLabel.classList.add('wrong');
+      }
+    }
+  });
+  document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  this.style.display = 'none';
+  document.getElementById('tryAgainBtn').style.display = 'inline-block';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('tryAgainBtn').addEventListener('click', () => location.reload());
+render();
+</script>
+</body>
+</html>
